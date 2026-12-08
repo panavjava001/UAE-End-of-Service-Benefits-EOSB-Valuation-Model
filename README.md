@@ -1,6 +1,6 @@
 # UAE End of Service Benefits (EOSB) Valuation Model
 
-A Python model that values UAE end of service gratuity liabilities for a company's workforce, using the **Projected Unit Credit (PUC) method** required by **IAS 19 – Employee Benefits**.
+A Python model that values UAE end of service gratuity liabilities for a company's workforce, using the **Projected Unit Credit (PUC) method** required by **IAS 19, Employee Benefits**.
 
 ## Why it matters
 
