@@ -27,7 +27,7 @@ st.download_button("Download blank CSV template",
                    file_name="eosb_template.csv")
 
 uploaded_file = st.file_uploader("Upload employee CSV (dates as DD/MM/YYYY)", type="csv")
-
+st.caption("Use fictional or anonymised data only. Do not upload real names or personal details.")
 if uploaded_file is not None:
     data = pd.read_csv(uploaded_file)
     st.success(f"Loaded {len(data)} employees from your file.")
