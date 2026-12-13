@@ -24,6 +24,7 @@ For each employee in a data file (date of birth, date of joining, basic salary),
 
 Results are totalled for the company, broken down by department, saved to `eosb_results.csv`, and charted.
 
+**NOTE: Employees are identified by employee_id rather than name, because names aren't needed for the valuation and leaving them out reduces privacy risk. Use illustrative or anonymised data only.
 ## Web app
 
 `EOSB_app.py` is a Streamlit app that lets a user:
