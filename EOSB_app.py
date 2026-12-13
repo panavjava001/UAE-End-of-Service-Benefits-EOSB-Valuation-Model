@@ -3,7 +3,7 @@ import eosb_model
 from eosb_model import level2_gratuity, level3_gratuity, expected_payout_next_year
 import pandas as pd
 st.title("UAE Gratuity (EOSB) Valuation")
-st.write("Built by Panav Java (UNSW Actuarial Student), Upload your employee data, choose assumptions, and get an IAS 19 valuation.")
+st.write("Built by Panav Java (UNSW Actuarial Student). Upload illustrative employee data, choose assumptions, and get an IAS 19 valuation.")
 st.sidebar.header("Assumptions")
 valuation_date = pd.to_datetime(st.sidebar.date_input("Valuation date", pd.to_datetime("2026-12-31")))
 retirement_age = st.sidebar.slider("Retirement age", 50, 70, 60, step=1)
@@ -18,7 +18,7 @@ eosb_model.retirement_age = retirement_age
 # ---------------------------------------------------------------
 st.header("1. Employee data")
 
-required_columns = ["name", "department", "date_of_birth", "date_of_joining", "basic_salary"]
+required_columns = ["employee_id", "department", "date_of_birth", "date_of_joining", "basic_salary"]
 
 # A blank template users can download and fill in
 template = pd.DataFrame(columns=required_columns)
@@ -27,7 +27,8 @@ st.download_button("Download blank CSV template",
                    file_name="eosb_template.csv")
 
 uploaded_file = st.file_uploader("Upload employee CSV (dates as DD/MM/YYYY)", type="csv")
-st.caption("Use fictional or anonymised data only. Do not upload real names or personal details.")
+st.caption("Employees are identified by ID only, not name, because the model doesn't need names. "
+           "Use illustrative or anonymised data only. Do not upload real names or personal details.")
 if uploaded_file is not None:
     data = pd.read_csv(uploaded_file)
     st.success(f"Loaded {len(data)} employees from your file.")
@@ -90,7 +91,7 @@ dbo_by_dept = data.groupby("department")["DBO"].sum().sort_values(ascending=Fals
 st.bar_chart(dbo_by_dept)
 
 st.subheader("Employee-level results")
-st.dataframe(data[["name", "department", "Age", "Years_of_Service",
+st.dataframe(data[["employee_id", "department", "Age", "Years_of_Service",
                    "basic_salary", "Walkaway_Gratuity", "EPV", "DBO", "Service_Cost"]].round(2))
 
 st.download_button("Download results as CSV",
@@ -122,8 +123,8 @@ scenarios = [
 ]
 
 rows = []
-for name, g, i, q in scenarios:
-    rows.append({"Scenario": name, "DBO": total_dbo_for(g, i, q)})
+for eid, g, i, q in scenarios:
+    rows.append({"Scenario": eid, "DBO": total_dbo_for(g, i, q)})
 
 sens = pd.DataFrame(rows)
 sens["Change"] = sens["DBO"] - total_dbo
